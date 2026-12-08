@@ -105,6 +105,8 @@ De la nota de bóveda `Prisma-7-SQLite`:
 3. Config en `prisma.config.ts` con `defineConfig`; el CLI no auto-carga `.env` → exportar `DATABASE_URL`.
 4. Fijar `prisma@^7` (npm puede resolver RCs como latest).
 5. Campos `Json`: revisar defaults (en SQLite no acepta `@default("{}")`; en PG verificar el equivalente).
+6. El schema **sí necesita** el bloque `datasource db { provider = "postgresql" }`. La URL vive en `prisma.config.ts`, pero sin `provider` el CLI aborta con *"You don't have any datasource defined in your schema.prisma"* (incluso para `generate`).
+7. `generate` es prerequisito de `typecheck`/`build` del server: en `turbo.json` la tarea `db:generate` está enganchada como dependencia, así un clone limpio compila sin pasos manuales. Con `DATABASE_URL` ausente, `prisma.config.ts` usa un fallback local (solo sirve para `generate`; migraciones y runtime exigen `.env`).
 
 ---
 
