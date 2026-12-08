@@ -114,8 +114,15 @@ De la nota de bóveda `Prisma-7-SQLite`:
 
 - Email + contraseña (hash y políticas internas) y Google OAuth.
 - Sesiones con cookies seguras; verificación de correo y recuperación de contraseña de serie.
-- **Pendiente D3** antes de producción: ¿verificación de correo antes de jugar? ¿vinculación cuenta Google + email existente?
+- **D3 pospuesto (I2, 2026-12-08):** el registro corre con `requireEmailVerification: false` hasta tener proveedor de correo transaccional (D12). Google OAuth pendiente de credenciales.
 - Rate limit en login y detección de fuerza bruta.
+
+**Trampas de la integración (aprendidas en I2):**
+
+1. **Fastify 5 no tiene `bodyParser` por ruta** (solo por instancia): la opción se ignora silenciosamente y el stream queda consumido, mejor-auth recibe `body: undefined` y responde 400. Patrón correcto (oficial): reconstruir un `Request` de fetch con `request.body` ya parseado, llamar a `auth.handler(req)` y copiar la `Response` al `reply` (status, headers y `set-cookie` con `getSetCookie()`).
+2. **El adapter Prisma exige los modelos exactos** `User`, `Session`, `Account` y `Verification`: se mapean con `user.modelName` / `session.modelName` / `account.modelName` / `verification.modelName` (nosotros: `AuthAccount` para `account`). El adapter compara el esquema esperado con el cliente generado y **lanza** `SchemaMismatchError` si falta una columna (incluidas las 6 OAuth y `scope`).
+3. `emailVerified` es **`Boolean`** en better-auth, no `DateTime`.
+4. Instancia **lazy** (`getAuth()`): `buildApp()` registra la ruta sin tocar `DATABASE_URL`, así los tests de CI construyen la app sin base.
 
 ---
 
