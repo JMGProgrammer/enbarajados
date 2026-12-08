@@ -33,7 +33,7 @@ Toda la documentación vive en [`DOCUMENTACION-v1.2/`](DOCUMENTACION-v1.2/README
 - Arquitectura y datos: docs `09`–`10`
 - Roadmap y decisiones pendientes: docs `11`–`12`
 - Reglamentos funcionales: docs `13` (Truco) y `14` (Conga)
-- Glosario y contrato de eventos: docs `15` y `16`
+- Glosario, contrato de eventos y tech stack: docs `15`, `16` y `17`
 
 ## Assets
 

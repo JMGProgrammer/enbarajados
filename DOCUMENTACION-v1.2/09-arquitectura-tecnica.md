@@ -4,27 +4,9 @@
 
 Construir una plataforma web mantenible, con partidas en tiempo real y motores de juego independientes. Evitar una arquitectura distribuida innecesaria para el MVP.
 
-## Stack confirmado
+## Stack
 
-**Fecha de decisión:** 2026-12-07 (ver §Registro de decisiones de stack al final).
-
-| Capa | Tecnología | Notas |
-|---|---|---|
-| Frontend | React 19 + TypeScript + Vite | Shell de app: auth, perfil, catálogo, lobby, HUD |
-| Rendering de la mesa | **Canvas2D nativo** (TS + requestAnimationFrame) | Sin librerías de rendering; ver §Rendering |
-| Estilos | Tailwind CSS | |
-| Estado global | Zustand | |
-| Backend | Fastify + TypeScript | Sobre Express: rendimiento y validación por esquemas |
-| API | REST para operaciones generales | |
-| Tiempo real | Socket.IO | Rooms, reconexión y acks (requeridos por el doc `16`) |
-| Validación | **Zod** en `packages/shared` | Un solo esquema valida REST, WS y tipos del cliente |
-| Base de datos | PostgreSQL | |
-| ORM | **Prisma 7** | Driver adapter obligatorio; ver notas de la bóveda |
-| Auth | **better-auth** | Email + Google OAuth + sesiones; ver §Autenticación |
-| Cache/presencia | Redis cuando sea necesario | |
-| Testing | Vitest + fast-check + Playwright | Property-based para reglas de cartas |
-| Monorepo | pnpm workspaces + Turborepo | |
-| Repositorio | Git + GitHub | |
+El stack confirmado (React + Canvas2D, Fastify + Socket.IO, Prisma 7, better-auth, Zod, pnpm + Turborepo), el detalle de rendering, testing y las trampas de Prisma 7 viven en **`17-tech-stack.md`** — fuente única. Este documento conserva la arquitectura: módulos, API, autenticación, seguridad y observabilidad.
 
 ## Arquitectura lógica
 
@@ -168,22 +150,6 @@ WebSocket:
 
 No iniciar con microservicios. Un backend modular y un servicio realtime pueden ser suficientes para el MVP.
 
-## Registro de decisiones de stack
+## Decisiones de stack (ADR)
 
-| ID | Decisión | Fecha | Alternativas descartadas |
-|---|---|---|---|
-| ADR-001 | Mesa de juego en **Canvas2D nativo** + shell React | 2026-12-07 | PixiJS (dependencia innecesaria), DOM pero (menos control/rendimiento) |
-| ADR-002 | ORM **Prisma 7** con PostgreSQL | 2026-12-07 | Drizzle, SQL crudo con `pg` |
-| ADR-003 | Auth con **better-auth** (email + Google) | 2026-12-07 | Auth.js (pensado para Next), Passport + JWT manual |
-| ADR-004 | Backend **Fastify**, validación **Zod** compartida | 2026-12-07 | Express, NestJS |
-| ADR-005 | Monorepo **pnpm workspaces + Turborepo** | 2026-12-07 | Nx, lerna, sin monorepo |
-
-### Notas de implementación Prisma 7 (aplicar desde el inicio)
-
-De la nota de bóveda `Prisma-7-SQLite` (trampas breaking de Prisma 7):
-
-1. Driver adapter **obligatorio** (`@prisma/adapter-pg` para PostgreSQL).
-2. `prisma generate` **explícito** tras cada `migrate dev` (ya no lo hace solo).
-3. Config en `prisma.config.ts` con `defineConfig`, no URL en el schema; exportar `DATABASE_URL` al usar el CLI.
-4. Cuidado con `npm install prisma` resolviendo versiones RC como latest: fijar `prisma@^7`.
-5. Campos `Json`: sin `@default("{}")` en SQLite; en PostgreSQL verificar defaults equivalentes.
+Las ADR-001 a ADR-005 (Canvas2D, Prisma 7, better-auth, Fastify + Zod, pnpm + Turborepo) están registradas en **`17-tech-stack.md` §9**, junto con las alternativas descartadas, y las trampas de Prisma 7 en su §5.

@@ -37,7 +37,7 @@ ENBARAJADOS es una plataforma web uruguaya para jugar online a juegos de cartas 
 | `06-competitivo-y-rankings.md` | Estrategia futura de rating y rankings |
 | `07-economia-y-progresion.md` | Fichas, XP, tienda y recompensas |
 | `08-comunidad-y-moderacion.md` | Amigos, reacciones, reportes y seguridad |
-| `09-arquitectura-tecnica.md` | Stack confirmado (ADR-001 a 005), módulos e infraestructura |
+| `09-arquitectura-tecnica.md` | Arquitectura: módulos, autenticación, API, seguridad, observabilidad |
 | `10-modelo-de-datos.md` | Entidades y relaciones iniciales |
 | `11-roadmap-y-mvp.md` | Fases, entregables y criterios de salida |
 | `12-decisiones-pendientes.md` | Cuestiones todavía abiertas |
@@ -45,6 +45,7 @@ ENBARAJADOS es una plataforma web uruguaya para jugar online a juegos de cartas 
 | `14-reglamento-conga.md` | Reglamento funcional base para implementar Conga |
 | `15-glosario-uruguayo.md` | Términos de Truco y Conga con definición, regla y referencia |
 | `16-contrato-de-eventos.md` | Contrato REST y WebSocket: intenciones, eventos, payloads y visibilidad |
+| `17-tech-stack.md` | Stack confirmado (ADR-001…005), rendering, monorepo, datos, auth y testing |
 
 ## Qué cambia en v1.2
 
@@ -55,6 +56,7 @@ ENBARAJADOS es una plataforma web uruguaya para jugar online a juegos de cartas 
 - Se agrega la necesidad de versionar reglamentos y asociar el feedback de cada partida a la versión jugada.
 - Se incorpora un glosario (`15`) para unificar terminología entre reglamentos, frontend y backend.
 - Se incorpora un contrato inicial de API y eventos (`16`) para habilitar desarrollo en paralelo.
+- Se incorpora el tech stack confirmado (`17`) con las ADR-001…005.
 
 ## Principios
 
