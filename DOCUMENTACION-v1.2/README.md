@@ -37,7 +37,7 @@ ENBARAJADOS es una plataforma web uruguaya para jugar online a juegos de cartas 
 | `06-competitivo-y-rankings.md` | Estrategia futura de rating y rankings |
 | `07-economia-y-progresion.md` | Fichas, XP, tienda y recompensas |
 | `08-comunidad-y-moderacion.md` | Amigos, reacciones, reportes y seguridad |
-| `09-arquitectura-tecnica.md` | Stack propuesto, módulos e infraestructura |
+| `09-arquitectura-tecnica.md` | Stack confirmado (ADR-001 a 005), módulos e infraestructura |
 | `10-modelo-de-datos.md` | Entidades y relaciones iniciales |
 | `11-roadmap-y-mvp.md` | Fases, entregables y criterios de salida |
 | `12-decisiones-pendientes.md` | Cuestiones todavía abiertas |
