@@ -46,6 +46,7 @@ ENBARAJADOS es una plataforma web uruguaya para jugar online a juegos de cartas 
 | `15-glosario-uruguayo.md` | Términos de Truco y Conga con definición, regla y referencia |
 | `16-contrato-de-eventos.md` | Contrato REST y WebSocket: intenciones, eventos, payloads y visibilidad |
 | `17-tech-stack.md` | Stack confirmado (ADR-001…005), rendering, monorepo, datos, auth y testing |
+| `18-plan-iterativo.md` | Iteraciones I0–I9 con entregables, DoD y estado |
 
 ## Qué cambia en v1.2
 
@@ -57,6 +58,7 @@ ENBARAJADOS es una plataforma web uruguaya para jugar online a juegos de cartas 
 - Se incorpora un glosario (`15`) para unificar terminología entre reglamentos, frontend y backend.
 - Se incorpora un contrato inicial de API y eventos (`16`) para habilitar desarrollo en paralelo.
 - Se incorpora el tech stack confirmado (`17`) con las ADR-001…005.
+- Se incorpora el plan iterativo (`18`) con iteraciones I0–I9 y criterios de salida.
 
 ## Principios
 

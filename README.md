@@ -34,6 +34,7 @@ Toda la documentación vive en [`DOCUMENTACION-v1.2/`](DOCUMENTACION-v1.2/README
 - Roadmap y decisiones pendientes: docs `11`–`12`
 - Reglamentos funcionales: docs `13` (Truco) y `14` (Conga)
 - Glosario, contrato de eventos y tech stack: docs `15`, `16` y `17`
+- Plan iterativo (I0–I9): doc `18`
 
 ## Assets
 
