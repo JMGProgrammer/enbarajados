@@ -17,27 +17,39 @@ export function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen">
-        <header className="border-b border-neutral-200 bg-white">
-          <nav className="mx-auto flex max-w-3xl items-center gap-6 px-4 py-4">
+        <header className="border-b-4 border-madera bg-verde shadow-md">
+          <nav className="mx-auto flex max-w-4xl items-center gap-6 px-4 py-3">
             <Link
               to="/"
-              className="text-lg font-bold tracking-wide text-verde"
+              className="text-lg font-bold tracking-wide text-marfil"
             >
               ENBARAJADOS
             </Link>
-            <Link to="/catalogo" className="text-sm text-neutral-700 hover:text-verde">
+            <Link
+              to="/catalogo"
+              className="text-sm font-medium text-marfil/90 hover:text-marfil"
+            >
               Catálogo
             </Link>
             {session !== null && session !== undefined ? (
-              <Link to="/perfil" className="text-sm text-neutral-700 hover:text-verde">
+              <Link
+                to="/perfil"
+                className="text-sm font-medium text-marfil/90 hover:text-marfil"
+              >
                 Perfil
               </Link>
             ) : (
               <>
-                <Link to="/ingresar" className="text-sm text-neutral-700 hover:text-verde">
+                <Link
+                  to="/ingresar"
+                  className="text-sm font-medium text-marfil/90 hover:text-marfil"
+                >
                   Ingresar
                 </Link>
-                <Link to="/registro" className="text-sm text-neutral-700 hover:text-verde">
+                <Link
+                  to="/registro"
+                  className="ml-auto whitespace-nowrap rounded-md bg-marfil px-3 py-1.5 text-sm font-semibold text-verde hover:bg-white"
+                >
                   Crear cuenta
                 </Link>
               </>

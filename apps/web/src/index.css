@@ -12,3 +12,8 @@ body {
   background-color: var(--color-marfil);
   color: #26221c;
 }
+
+/* Mesa en pixel art: mantener los píxeles nítidos al escalar. */
+.pixelated {
+  image-rendering: pixelated;
+}
