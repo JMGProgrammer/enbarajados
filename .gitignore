@@ -1,0 +1,36 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Registros y datos locales
+*.log
+logs/
+*.sqlite
+*.sqlite3
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing / cobertura
+coverage/
+.nyc_output/
+
+# Temporales
+*.tmp
+*.temp
+.cache/
