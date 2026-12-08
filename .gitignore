@@ -30,6 +30,9 @@ desktop.ini
 coverage/
 .nyc_output/
 
+# Caché de Turborepo
+.turbo/
+
 # Temporales
 *.tmp
 *.temp
