@@ -17,6 +17,11 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
       const host = request.headers.host ?? "127.0.0.1";
       const url = new URL(request.url, `http://${host}`);
       const headers = fromNodeHeaders(request.headers);
+      // better-auth resuelve la IP del cliente para el rate limit desde los
+      // headers; sin proxy no llega ninguna, así que la aportamos nosotros.
+      if (!headers.has("x-forwarded-for")) {
+        headers.set("x-forwarded-for", request.ip);
+      }
 
       const init: RequestInit = { method: request.method, headers };
       if (request.body !== undefined && request.method !== "GET") {

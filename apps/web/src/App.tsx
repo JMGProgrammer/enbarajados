@@ -3,8 +3,11 @@ import { CatalogPage } from "./pages/CatalogPage";
 import { GameDetailPage } from "./pages/GameDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { RecoverPasswordPage } from "./pages/RecoverPasswordPage";
+import { ResetPasswordPage } from "./pages/ResetPasswordPage";
 import { SignInPage } from "./pages/SignInPage";
 import { SignUpPage } from "./pages/SignUpPage";
+import { VerifyEmailPage } from "./pages/VerifyEmailPage";
 import { authClient } from "./lib/auth-client";
 
 /** Shell de la aplicación: navegación con sesión y rutas (I2). */
@@ -49,6 +52,9 @@ export function App() {
           <Route path="/registro" element={<SignUpPage />} />
           <Route path="/ingresar" element={<SignInPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
+          <Route path="/verificar-email" element={<VerifyEmailPage />} />
+          <Route path="/recuperar" element={<RecoverPasswordPage />} />
+          <Route path="/restablecer" element={<ResetPasswordPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </div>

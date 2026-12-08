@@ -38,7 +38,7 @@ Existe un reglamento base detallado en `14-reglamento-conga.md`. Son bloqueantes
 ### D3. Registro y verificación
 Confirmar si el correo debe verificarse antes de jugar y cómo se vincula una cuenta de Google con una cuenta existente de email.
 
-**Estado (2026-12-08, I2): pospuesto explícitamente.** El registro funciona sin verificar (`requireEmailVerification: false`) hasta tener proveedor de correo transaccional (D12). Google OAuth queda pendiente de credenciales (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`).
+**Estado (2026-12-08): resuelto — verificación obligatoria.** Registro con `requireEmailVerification: true` + Resend (D12): sin verificar no hay sesión; el link lleva a `/verificar-email` y con `autoSignInAfterVerification` el usuario entra directo a su perfil. El reenvío ocurre al intentar ingresar sin verificar. Google OAuth sigue pendiente de credenciales.
 
 ### D4. Nombre de usuario
 Definir longitud, caracteres permitidos, política de nombres duplicados y frecuencia de cambio.
@@ -66,6 +66,8 @@ Definir edad mínima, normas comunitarias y tratamiento de usuarios menores. Req
 
 ### D12. Hosting y servicios
 Elegir proveedor de hosting, base de datos administrada, dominio, correo transaccional y proveedor OAuth.
+
+**Estado (2026-12-08): parcial.** Correo transaccional: **Resend** (elegido; sin `RESEND_API_KEY` en dev los correos salen por consola con el link completo). Hosting: **local primero, publicar después** (cuando I4+I5 estén andando). Quedan sin elegir: dominio, BD administrada y OAuth (Google).
 
 ### D13. Umbral competitivo futuro
 Definir con datos de beta qué concurrencia y volumen de partidas justifican habilitar ELO, matchmaking y rankings.

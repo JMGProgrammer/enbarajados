@@ -114,8 +114,8 @@ De la nota de bóveda `Prisma-7-SQLite`:
 
 - Email + contraseña (hash y políticas internas) y Google OAuth.
 - Sesiones con cookies seguras; verificación de correo y recuperación de contraseña de serie.
-- **D3 pospuesto (I2, 2026-12-08):** el registro corre con `requireEmailVerification: false` hasta tener proveedor de correo transaccional (D12). Google OAuth pendiente de credenciales.
-- Rate limit en login y detección de fuerza bruta.
+- **D3 resuelto (2026-12-08): verificación obligatoria con Resend** (`requireEmailVerification: true`, `autoSignInAfterVerification`, reenvío al ingresar sin verificar). Sin `RESEND_API_KEY` los correos salen por consola (dev/CI). Recuperar contraseña: `/recuperar` → `/restablecer`. Google OAuth pendiente de credenciales.
+- Rate limit: mejor-auth habilitado también en dev (`storage: "memory"`), reglas propias: login 5/min, registro 3/min, recuperación 3/min; IP resuelta con `x-forwarded-for` que aporta el route de Fastify.
 
 **Trampas de la integración (aprendidas en I2):**
 

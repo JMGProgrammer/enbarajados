@@ -84,14 +84,15 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 
 **Bloquea:** D3 (verificación de correo) — resolver o posponer explícitamente.
 
-**Estado: ✅ Completada (2026-12-08) con alcance acordado:**
+**Estado: ✅ Completada (2026-12-08) + endurecimiento de cuentas (mismo día):**
 - Email + contraseña funcionando (registro, ingreso, sesión por cookie, perfil).
+- **D3 resuelto: verificación de correo obligatoria** con Resend (D12): el registro no crea sesión, `/verificar-email` canjea el token con auto-ingreso, y entrar sin verificar reenvía el correo. Sin API key (dev/CI) los correos salen por consola con el link.
+- **Recuperar contraseña funcionando**: `/recuperar` (pide correo, respuesta única para no revelar cuentas) → `/restablecer` (token de 1 hora).
+- **Rate limiting activo en todos los entornos** (login 5/min, registro 3/min, recuperación 3/min) con IP por `x-forwarded-for`.
 - **Google OAuth pospuesto**: falta `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (no inventar credenciales).
-- **D3 pospuesto explícitamente**: `requireEmailVerification: false` hasta tener proveedor de correo transaccional (D12).
 - **Mapa interactivo → selector de lista**: no había SVG/geojson de Uruguay en el repo; se usa el `<select>` de los 19 (`DepartmentSelect`, la «alternativa textual al mapa» del doc 03). El mapa interactivo queda como pendiente hasta contar con el asset.
-- **Recuperar contraseña pendiente**: requiere envío de correo (mismo bloqueo D12).
-- Cooldown D5: el contador inicia en el registro (elegir por primera vez también cuenta), después cada 30 días. «Si puede jugar mientras espera» sigue abierto en D5.
-- Detalle técnico: better-auth montado con `toNodeHandler` + `reply.hijack()` en `/api/auth/*`; `modelName` mapea `User`/`Session`/`AuthAccount`/`Verification`; `User.emailVerified` es `Boolean` (better-auth lo exige).
+- Cooldown D5: el contador inicia en el registro del perfil (post-verificación), después cada 30 días. «Si puede jugar mientras espera» sigue abierto en D5.
+- Detalle técnico: better-auth montado reconstruyendo el `Request` de fetch en `/api/auth/*` (Fastify 5 no tiene `bodyParser` por ruta); `modelName` mapea `User`/`Session`/`AuthAccount`/`Verification`; `User.emailVerified` es `Boolean` (better-auth lo exige). Ver doc 17 §6.
 
 ---
 

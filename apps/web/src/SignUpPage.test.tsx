@@ -1,11 +1,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 import { SignUpPage } from "./pages/SignUpPage";
 
-const { signUpEmail, saveProfile } = vi.hoisted(() => ({
+const { signUpEmail } = vi.hoisted(() => ({
   signUpEmail: vi.fn(),
-  saveProfile: vi.fn(),
 }));
 
 vi.mock("./lib/auth-client", () => ({
@@ -17,41 +16,21 @@ vi.mock("./lib/auth-client", () => ({
   },
 }));
 
-vi.mock("./lib/profile", () => ({
-  fetchProfile: vi.fn(),
-  saveProfile,
-}));
-
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
-  vi.unstubAllGlobals();
 });
 
 function renderSignUp() {
   return render(
     <MemoryRouter initialEntries={["/registro"]}>
-      <Routes>
-        <Route path="/registro" element={<SignUpPage />} />
-        <Route path="/perfil" element={<p>perfil-listo</p>} />
-      </Routes>
+      <SignUpPage />
     </MemoryRouter>,
   );
 }
 
-test("registra, guarda el departamento y navega al perfil", async () => {
+test("registra y pide verificar el correo (sin sesión todavía)", async () => {
   signUpEmail.mockResolvedValue({ data: { user: { id: "u1" } }, error: null });
-  saveProfile.mockResolvedValue({
-    status: "ok",
-    profile: {
-      user_id: "u1",
-      display_name: "Juan",
-      username: null,
-      department_id: "d1",
-      department_slug: "montevideo",
-      department_changed_at: null,
-    },
-  });
 
   renderSignUp();
 
@@ -64,18 +43,16 @@ test("registra, guarda el departamento y navega al perfil", async () => {
   fireEvent.change(screen.getByLabelText(/Contraseña/), {
     target: { value: "secreta123" },
   });
-  fireEvent.change(screen.getByLabelText("Departamento"), {
-    target: { value: "montevideo" },
-  });
   fireEvent.click(screen.getByRole("button", { name: "Crear cuenta" }));
 
-  expect(await screen.findByText("perfil-listo")).toBeTruthy();
+  const status = await screen.findByRole("status");
+  expect(status.textContent).toContain("juan@example.com");
+  expect(status.textContent).toContain("verificar tu cuenta");
   expect(signUpEmail).toHaveBeenCalledWith({
     name: "Juan",
     email: "juan@example.com",
     password: "secreta123",
   });
-  expect(saveProfile).toHaveBeenCalledWith("montevideo");
 });
 
 test("muestra el error si el correo ya existe", async () => {
@@ -94,9 +71,6 @@ test("muestra el error si el correo ya existe", async () => {
   });
   fireEvent.change(screen.getByLabelText(/Contraseña/), {
     target: { value: "secreta123" },
-  });
-  fireEvent.change(screen.getByLabelText("Departamento"), {
-    target: { value: "montevideo" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Crear cuenta" }));
 

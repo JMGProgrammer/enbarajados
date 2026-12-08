@@ -25,6 +25,13 @@ export function SignInPage() {
 
     if (signInError !== null) {
       setSubmitting(false);
+      if (signInError.code === "EMAIL_NOT_VERIFIED") {
+        // sendOnSignIn: true ya reenvió el correo de verificación.
+        setError(
+          "Tu correo todavía no está verificado. Te enviamos otro correo con el link; revisá tu bandeja (y el spam).",
+        );
+        return;
+      }
       setError(signInError.message ?? "No se pudo iniciar sesión");
       return;
     }
@@ -80,6 +87,12 @@ export function SignInPage() {
         >
           {submitting ? "Ingresando…" : "Ingresar"}
         </button>
+
+        <p className="text-sm text-neutral-600">
+          <Link to="/recuperar" className="text-verde hover:underline">
+            ¿Olvidaste tu contraseña?
+          </Link>
+        </p>
 
         <p className="text-sm text-neutral-600">
           ¿Todavía no tenés cuenta?{" "}
