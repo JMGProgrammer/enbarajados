@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Dirección visual (doc 02): verde, marfil y madera. */
+@theme {
+  --color-verde: #1e6b3c;
+  --color-verde-oscuro: #14512d;
+  --color-marfil: #f6f1e4;
+  --color-madera: #8a5a2b;
+}
+
+body {
+  background-color: var(--color-marfil);
+  color: #26221c;
+}

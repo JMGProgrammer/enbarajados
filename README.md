@@ -4,7 +4,7 @@
 
 Plataforma web uruguaya para jugar online a juegos de cartas populares en Uruguay. Partidas casuales, mesas privadas, comunidad y progresión, con identidad construida alrededor de los 19 departamentos.
 
-**Estado:** fase de definición. Documentación del producto v1.2 completa; aún no hay código.
+**Estado:** en desarrollo. Iteraciones **I1** (monorepo + tooling) e **I3** (datos + catálogo) completadas; **I2** (shell + auth) pendiente. Documentación del producto v1.2 completa.
 
 ## Juegos de lanzamiento
 
@@ -26,7 +26,7 @@ Plataforma web uruguaya para jugar online a juegos de cartas populares en Urugua
 
 ## Documentación
 
-Toda la documentación vive en [`DOCUMENTACION-v1.2/`](DOCUMENTACION-v1.2/README.md):
+Toda la documentación vive en [`docs/`](docs/README.md):
 
 - Productos y UX: docs `01`–`04`
 - Multijugador, economía, comunidad: docs `05`–`08`
@@ -36,9 +36,21 @@ Toda la documentación vive en [`DOCUMENTACION-v1.2/`](DOCUMENTACION-v1.2/README
 - Glosario, contrato de eventos y tech stack: docs `15`, `16` y `17`
 - Plan iterativo (I0–I9): doc `18`
 
+## Desarrollo
+
+Requisitos: Node 22+, pnpm y un PostgreSQL local (ver `docs/17-tech-stack.md` §5).
+
+```bash
+pnpm install
+pnpm lint && pnpm typecheck && pnpm test && pnpm build   # verificación
+pnpm dev                                                 # web :5173 · server :3001
+```
+
+Para tocar la base: copiá `apps/server/.env.example` a `apps/server/.env`, ajustá la cadena de conexión y corré `pnpm --filter @enbarajados/server db:migrate` (o `db:seed` para datos iniciales).
+
 ## Assets
 
-`ASSETS/` contiene las imágenes base de mesa y mazos (españolas y poker). Licencia MIT (ver [`LICENSE`](LICENSE)).
+`assets/` contiene las imágenes base de mesa y mazos (españolas y poker). Licencia MIT (ver [`LICENSE`](LICENSE)).
 
 ## Principios
 

@@ -4,7 +4,14 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/**", "**/coverage/**", "**/node_modules/**", "ASSETS/**"],
+    ignores: [
+      "**/dist/**",
+      "**/coverage/**",
+      "**/node_modules/**",
+      "assets/**",
+      // Cliente generado por Prisma (apps/server/src/generated)
+      "**/src/generated/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

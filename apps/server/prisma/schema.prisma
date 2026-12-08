@@ -1,0 +1,237 @@
+// Prisma 7: la URL del datasource vive en prisma.config.ts, no acá.
+// Generar el cliente con `pnpm --filter @enbarajados/server db:generate`.
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// ---------------------------------------------------------------- User / Auth
+
+enum UserStatus {
+  active
+  suspended
+  banned
+}
+
+model User {
+  id            String     @id @default(uuid())
+  email         String     @unique
+  name          String     @default("")
+  emailVerified DateTime?
+  image         String?
+  status        UserStatus @default(active)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  profile   Profile?
+  accounts  AuthAccount[]
+  hostedRooms Room[]         @relation("RoomHost")
+  roomPlayers RoomPlayer[]
+  matches    MatchParticipant[]
+}
+
+/// Cuentas vinculadas (email/Google). Mapea al modelo `account` de better-auth (ADR-003).
+model AuthAccount {
+  id         String   @id @default(uuid())
+  userId     String
+  providerId String // "email" | "google"
+  accountId  String // id del proveedor
+  password   String? // hash de contraseña cuando providerId = "email"
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Profile {
+  userId             String    @id
+  username           String?   @unique // D4: política de nombres aún no definida
+  displayName        String
+  avatarId           String?
+  departmentId       String
+  departmentChangedAt DateTime? // cooldown de 30 días (doc 01/03)
+  privacySettings    Json?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id])
+
+  @@index([departmentId])
+}
+
+model Department {
+  id           String  @id @default(uuid())
+  name         String
+  slug         String  @unique
+  mapFeatureId String?
+
+  profiles Profile[]
+}
+
+// ---------------------------------------------------------------- Catálogo
+
+enum GameStatus {
+  draft
+  active
+  disabled
+}
+
+model Game {
+  id                 String     @id @default(uuid())
+  slug               String     @unique
+  name               String
+  description        String     @default("")
+  deckType           String     @default("spanish40")
+  status             GameStatus @default(draft)
+  supportedPlayerMin Int        @default(2)
+  supportedPlayerMax Int        @default(4)
+
+  variants GameVariant[]
+  rulesets GameRuleset[]
+}
+
+model GameVariant {
+  id                 String  @id @default(uuid())
+  gameId             String
+  slug               String
+  name               String
+  rulesVersion       String  @default("1.0")
+  configurationSchema Json?
+
+  game   Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  rooms  Room[]
+  matches Match[]
+
+  @@unique([gameId, slug])
+}
+
+/// Versión inmutable de un reglamento (doc 05 §Versionado, doc 10).
+enum RulesetStatus {
+  draft
+  beta
+  active
+  deprecated
+}
+
+model GameRuleset {
+  id                String         @id @default(uuid())
+  gameId            String
+  version           String
+  name              String
+  status            RulesetStatus  @default(draft)
+  rulesDocumentPath String
+  createdAt         DateTime       @default(now())
+  activatedAt       DateTime?
+
+  game    Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  matches Match[]
+
+  @@unique([gameId, version])
+}
+
+// ---------------------------------------------------------------- Salas y partidas
+
+enum RoomVisibility {
+  public
+  private
+}
+
+enum RoomStatus {
+  waiting
+  ready
+  in_progress
+  paused
+  completed
+  cancelled
+  expired
+}
+
+model Room {
+  id             String         @id @default(uuid())
+  gameVariantId  String
+  hostUserId     String
+  roomCode       String         @unique
+  visibility     RoomVisibility @default(private)
+  status         RoomStatus     @default(waiting)
+  configuration  Json?
+  createdAt      DateTime       @default(now())
+  startedAt      DateTime?
+  finishedAt     DateTime?
+
+  gameVariant GameVariant    @relation(fields: [gameVariantId], references: [id])
+  host        User           @relation("RoomHost", fields: [hostUserId], references: [id])
+  players     RoomPlayer[]
+  matches     Match[]
+
+  @@index([status, createdAt])
+}
+
+enum RoomPlayerStatus {
+  joined
+  ready
+  playing
+  disconnected
+  left
+}
+
+model RoomPlayer {
+  roomId         String
+  userId         String
+  seat           Int
+  team           Int?
+  status         RoomPlayerStatus @default(joined)
+  joinedAt       DateTime         @default(now())
+  disconnectedAt DateTime?
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@unique([roomId, seat])
+}
+
+enum MatchStatus {
+  in_progress
+  completed
+  abandoned
+}
+
+model Match {
+  id            String      @id @default(uuid())
+  roomId        String
+  gameVariantId String
+  rulesetId     String
+  status        MatchStatus @default(in_progress)
+  result        Json?
+  startedAt     DateTime?   @default(now())
+  finishedAt    DateTime?
+
+  room        Room              @relation(fields: [roomId], references: [id])
+  gameVariant GameVariant       @relation(fields: [gameVariantId], references: [id])
+  ruleset     GameRuleset       @relation(fields: [rulesetId], references: [id])
+  participants MatchParticipant[]
+
+  @@index([gameVariantId, finishedAt])
+}
+
+model MatchParticipant {
+  matchId String
+  userId  String
+  team    Int?
+  result  String? // game-specific: winner, loser, eliminated…
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([matchId, userId])
+  @@index([userId])
+}

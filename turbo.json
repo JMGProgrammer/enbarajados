@@ -15,6 +15,15 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "db:generate": {
+      "outputs": ["src/generated/**"]
+    },
+    "@enbarajados/server#typecheck": {
+      "dependsOn": ["^typecheck", "db:generate"]
+    },
+    "@enbarajados/server#build": {
+      "dependsOn": ["^build", "db:generate"]
     }
   }
 }

@@ -3,6 +3,8 @@ packages:
   - "packages/*"
 
 # Decisiones sobre scripts de postinstalación (pnpm 11+: allowBuilds, antes onlyBuiltDependencies).
-# esbuild lo usan vite y tsx para su binario.
+# esbuild lo usan vite y tsx; prisma/@prisma/engines descargan sus binarios.
 allowBuilds:
   esbuild: true
+  prisma: true
+  "@prisma/engines": true

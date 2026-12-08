@@ -33,6 +33,9 @@ coverage/
 # Caché de Turborepo
 .turbo/
 
+# Cliente Prisma generado (regenerar con `pnpm --filter @enbarajados/server db:generate`)
+**/src/generated/
+
 # Temporales
 *.tmp
 *.temp

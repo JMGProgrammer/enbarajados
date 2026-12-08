@@ -2,7 +2,7 @@
 
 **Versión:** 1.0  
 **Fecha:** 2026-12-07  
-**Estado:** I1 completado (2026-12-07); I0 pendiente de validación con jugadores.  
+**Estado:** I1 e I3 completadas (2026-12-08); I2 pendiente; I0 pendiente de validación con jugadores.  
 **Relacionado:** `11-roadmap-y-mvp.md` (fases y criterios de salida), `17-tech-stack.md` (stack y ADRs), `12-decisiones-pendientes.md` (D1–D14).
 
 Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con entregable verificable y criterio de salida (DoD). No reemplaza al roadmap: lo operativiza.
@@ -26,7 +26,7 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 | I0 | Validar reglamentos | ⬜ Pendiente | Requiere jugadores uruguayos (D1/D2) |
 | I1 | Monorepo + tooling | ✅ Completada | 2026-12-07: pnpm + Turborepo, TS 6 strict, ESLint/Prettier, 9 tests, CI. Ver §I1 |
 | I2 | Shell + auth | ⬜ | Depende I1 |
-| I3 | Datos + catálogo | ⬜ | Depende I1 |
+| I3 | Datos + catálogo | ✅ Completada | 2026-12-08: Prisma 7 + PostgreSQL, migración `init`, seed (19 departamentos, 2 juegos), API y catálogo navegable. Ver §I3 |
 | I4 | Salas + realtime | ⬜ | Depende I2, I3 |
 | I5 | Truco vertical slice | ⬜ | Depende I0, I4 |
 | I6 | Truco completo | ⬜ | Depende I5 |
@@ -76,7 +76,7 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 **Entregables:**
 - `better-auth` con email+contraseña y Google OAuth (ADR-003).
 - Páginas: registro, login, perfil, recuperar contraseña.
-- Selección de **departamento** con mapa interactivo de los 19 (assets en `ASSETS/`).
+- Selección de **departamento** con mapa interactivo de los 19 (assets en `assets/`).
 - Cooldown de cambio de departamento (30 días) implementado server-side.
 - Esquemas Zod de sesión/perfil en `packages/shared`.
 
@@ -96,6 +96,8 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 - Seed: 19 departamentos + juegos Truco y Conga con sus variantes y `ruleset` inicial.
 - Página de catálogo con detalle de juego y referencia al reglamento vigente.
 - `GameRuleset` con estado `draft` apuntando a los docs `13`/`14`.
+
+**Alcance de entidades:** I3 migra User, AuthAccount, Profile, Department, Game, GameVariant, GameRuleset, Room, RoomPlayer, Match y MatchParticipant. Las entidades de economía (`EconomyWallet`, `EconomyTransaction`, `UserProgress`) llegan en I8 y las de comunidad/moderación (`Friendship`, `Reaction`, `Report`, `RuleFeedback`) en I9.
 
 **DoD:** `prisma migrate dev` corre limpio desde cero; seed reproducible; catálogo lee de BD.
 
