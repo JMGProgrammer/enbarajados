@@ -13,6 +13,8 @@ export {
   gameCatalogSchema,
   rulesetSchema,
   gameDetailSchema,
+  profileSchema,
+  profileRequestSchema,
 } from "./api";
 export type {
   ApiError,
@@ -23,4 +25,6 @@ export type {
   GameCatalog,
   Ruleset,
   GameDetail,
+  Profile,
+  ProfileRequest,
 } from "./api";

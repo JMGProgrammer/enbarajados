@@ -2,7 +2,7 @@
 
 **Versión:** 1.0  
 **Fecha:** 2026-12-07  
-**Estado:** I1 e I3 completadas (2026-12-08); I2 pendiente; I0 pendiente de validación con jugadores.  
+**Estado:** I1, I2 e I3 completadas (2026-12-08); I0 pendiente de validación con jugadores.  
 **Relacionado:** `11-roadmap-y-mvp.md` (fases y criterios de salida), `17-tech-stack.md` (stack y ADRs), `12-decisiones-pendientes.md` (D1–D14).
 
 Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con entregable verificable y criterio de salida (DoD). No reemplaza al roadmap: lo operativiza.
@@ -25,7 +25,7 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 |---|---|---|---|
 | I0 | Validar reglamentos | ⬜ Pendiente | Requiere jugadores uruguayos (D1/D2) |
 | I1 | Monorepo + tooling | ✅ Completada | 2026-12-07: pnpm + Turborepo, TS 6 strict, ESLint/Prettier, 9 tests, CI. Ver §I1 |
-| I2 | Shell + auth | ⬜ | Depende I1 |
+| I2 | Shell + auth | ✅ Completada | 2026-12-08: better-auth (email+contraseña), registro/login/perfil, departamento con cooldown 30 días. Google, D3 y mapa interactivo pospuestos (ver §I2) |
 | I3 | Datos + catálogo | ✅ Completada | 2026-12-08: Prisma 7 + PostgreSQL, migración `init`, seed (19 departamentos, 2 juegos), API y catálogo navegable. Ver §I3 |
 | I4 | Salas + realtime | ⬜ | Depende I2, I3 |
 | I5 | Truco vertical slice | ⬜ | Depende I0, I4 |
@@ -83,6 +83,15 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 **DoD:** registro y login completos con ambos métodos; el departamento se persiste y respeta el cooldown; sesión persiste entre visitas.
 
 **Bloquea:** D3 (verificación de correo) — resolver o posponer explícitamente.
+
+**Estado: ✅ Completada (2026-12-08) con alcance acordado:**
+- Email + contraseña funcionando (registro, ingreso, sesión por cookie, perfil).
+- **Google OAuth pospuesto**: falta `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (no inventar credenciales).
+- **D3 pospuesto explícitamente**: `requireEmailVerification: false` hasta tener proveedor de correo transaccional (D12).
+- **Mapa interactivo → selector de lista**: no había SVG/geojson de Uruguay en el repo; se usa el `<select>` de los 19 (`DepartmentSelect`, la «alternativa textual al mapa» del doc 03). El mapa interactivo queda como pendiente hasta contar con el asset.
+- **Recuperar contraseña pendiente**: requiere envío de correo (mismo bloqueo D12).
+- Cooldown D5: el contador inicia en el registro (elegir por primera vez también cuenta), después cada 30 días. «Si puede jugar mientras espera» sigue abierto en D5.
+- Detalle técnico: better-auth montado con `toNodeHandler` + `reply.hijack()` en `/api/auth/*`; `modelName` mapea `User`/`Session`/`AuthAccount`/`Verification`; `User.emailVerified` es `Boolean` (better-auth lo exige).
 
 ---
 

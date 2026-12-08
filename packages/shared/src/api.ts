@@ -97,3 +97,24 @@ export const gameDetailSchema = gameSummarySchema.extend({
 });
 
 export type GameDetail = z.infer<typeof gameDetailSchema>;
+
+// ---------------------------------------------------------------- Perfil
+
+/** Perfil de usuario (Profile, doc 10) con su departamento. */
+export const profileSchema = z.object({
+  user_id: z.string(),
+  display_name: z.string(),
+  username: z.string().nullable(),
+  department_id: z.string(),
+  department_slug: z.string(),
+  department_changed_at: z.string().nullable(),
+});
+
+export type Profile = z.infer<typeof profileSchema>;
+
+/** Creación o cambio de departamento del perfil (doc 03, D5: cada 30 días). */
+export const profileRequestSchema = z.object({
+  department_slug: z.string().min(1),
+});
+
+export type ProfileRequest = z.infer<typeof profileRequestSchema>;

@@ -38,6 +38,8 @@ Existe un reglamento base detallado en `14-reglamento-conga.md`. Son bloqueantes
 ### D3. Registro y verificación
 Confirmar si el correo debe verificarse antes de jugar y cómo se vincula una cuenta de Google con una cuenta existente de email.
 
+**Estado (2026-12-08, I2): pospuesto explícitamente.** El registro funciona sin verificar (`requireEmailVerification: false`) hasta tener proveedor de correo transaccional (D12). Google OAuth queda pendiente de credenciales (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`).
+
 ### D4. Nombre de usuario
 Definir longitud, caracteres permitidos, política de nombres duplicados y frecuencia de cambio.
 

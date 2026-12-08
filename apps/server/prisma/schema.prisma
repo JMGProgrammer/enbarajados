@@ -22,7 +22,7 @@ model User {
   id            String     @id @default(uuid())
   email         String     @unique
   name          String     @default("")
-  emailVerified DateTime?
+  emailVerified Boolean    @default(false) // better-auth escribe boolean (ADR-003)
   image         String?
   status        UserStatus @default(active)
   createdAt     DateTime   @default(now())
@@ -30,25 +30,61 @@ model User {
 
   profile   Profile?
   accounts  AuthAccount[]
+  sessions  Session[]
   hostedRooms Room[]         @relation("RoomHost")
   roomPlayers RoomPlayer[]
   matches    MatchParticipant[]
 }
 
-/// Cuentas vinculadas (email/Google). Mapea al modelo `account` de better-auth (ADR-003).
+/// Cuentas vinculadas (email/Google). Mapea al modelo `account` de better-auth (ADR-003);
+/// las columnas OAuth son null cuando providerId = "email".
 model AuthAccount {
-  id         String   @id @default(uuid())
-  userId     String
-  providerId String // "email" | "google"
-  accountId  String // id del proveedor
-  password   String? // hash de contraseña cuando providerId = "email"
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id                   String    @id @default(uuid())
+  userId               String
+  providerId           String // "email" | "google"
+  accountId            String // id del proveedor
+  password             String? // hash de contraseña cuando providerId = "email"
+  accessToken          String?
+  refreshToken         String?
+  idToken              String?
+  accessTokenExpiresAt DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([providerId, accountId])
   @@index([userId])
+}
+
+/// Sesiones de better-auth (ADR-003): tabla interna, no forma parte del modelo de producto.
+model Session {
+  id        String   @id @default(uuid())
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Tokens de mejor-auth (reset de contraseña / verificación de email). Interna de better-auth.
+model Verification {
+  id        String   @id @default(uuid())
+  identifier String
+  value     String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([identifier])
 }
 
 model Profile {

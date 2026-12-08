@@ -2,9 +2,15 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { CatalogPage } from "./pages/CatalogPage";
 import { GameDetailPage } from "./pages/GameDetailPage";
 import { HomePage } from "./pages/HomePage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { SignInPage } from "./pages/SignInPage";
+import { SignUpPage } from "./pages/SignUpPage";
+import { authClient } from "./lib/auth-client";
 
-/** Shell de la aplicación: navegación y rutas (I2 agregará auth y perfil). */
+/** Shell de la aplicación: navegación con sesión y rutas (I2). */
 export function App() {
+  const { data: session } = authClient.useSession();
+
   return (
     <BrowserRouter>
       <div className="min-h-screen">
@@ -19,6 +25,20 @@ export function App() {
             <Link to="/catalogo" className="text-sm text-neutral-700 hover:text-verde">
               Catálogo
             </Link>
+            {session !== null && session !== undefined ? (
+              <Link to="/perfil" className="text-sm text-neutral-700 hover:text-verde">
+                Perfil
+              </Link>
+            ) : (
+              <>
+                <Link to="/ingresar" className="text-sm text-neutral-700 hover:text-verde">
+                  Ingresar
+                </Link>
+                <Link to="/registro" className="text-sm text-neutral-700 hover:text-verde">
+                  Crear cuenta
+                </Link>
+              </>
+            )}
           </nav>
         </header>
 
@@ -26,6 +46,9 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalogo" element={<CatalogPage />} />
           <Route path="/catalogo/:slug" element={<GameDetailPage />} />
+          <Route path="/registro" element={<SignUpPage />} />
+          <Route path="/ingresar" element={<SignInPage />} />
+          <Route path="/perfil" element={<ProfilePage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </div>
