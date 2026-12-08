@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Decisiones sobre scripts de postinstalación (pnpm 11+: allowBuilds, antes onlyBuiltDependencies).
+# esbuild lo usan vite y tsx para su binario.
+allowBuilds:
+  esbuild: true

@@ -2,7 +2,7 @@
 
 **Versión:** 1.0  
 **Fecha:** 2026-12-07  
-**Estado:** I1 en curso; I0 pendiente de validación con jugadores.  
+**Estado:** I1 completado (2026-12-07); I0 pendiente de validación con jugadores.  
 **Relacionado:** `11-roadmap-y-mvp.md` (fases y criterios de salida), `17-tech-stack.md` (stack y ADRs), `12-decisiones-pendientes.md` (D1–D14).
 
 Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con entregable verificable y criterio de salida (DoD). No reemplaza al roadmap: lo operativiza.
@@ -24,7 +24,7 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 | Iter | Nombre | Estado | Nota |
 |---|---|---|---|
 | I0 | Validar reglamentos | ⬜ Pendiente | Requiere jugadores uruguayos (D1/D2) |
-| I1 | Monorepo + tooling | 🟡 En curso | |
+| I1 | Monorepo + tooling | ✅ Completada | 2026-12-07: pnpm + Turborepo, TS 6 strict, ESLint/Prettier, 9 tests, CI. Ver §I1 |
 | I2 | Shell + auth | ⬜ | Depende I1 |
 | I3 | Datos + catálogo | ⬜ | Depende I1 |
 | I4 | Salas + realtime | ⬜ | Depende I2, I3 |
