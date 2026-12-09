@@ -20,7 +20,14 @@ export function App() {
         <header className="border-b-4 border-[#07130c] bg-[#0a1f13]/95 shadow-[0_4px_0_rgba(0,0,0,0.4)]">
           {/* Sin logo: links de navegación centrados y cuenta a la derecha. */}
           <nav className="mx-auto grid max-w-4xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 sm:gap-4">
-            <div aria-hidden="true" />
+            <div className="flex justify-start">
+              <Link
+                to="/"
+                className="hidden whitespace-nowrap font-pixel text-[11px] text-oro hover:text-marfil sm:inline sm:text-xs"
+              >
+                ENBARAJADOS
+              </Link>
+            </div>
             <div className="flex items-center justify-center gap-4 sm:gap-8">
               <Link
                 to="/catalogo"

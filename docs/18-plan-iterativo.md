@@ -113,6 +113,18 @@ Este plan desglosa las fases del doc `11` en iteraciones cortas, cada una con en
 
 ---
 
+## Ajustes visuales del front (2026-12-08)
+
+Trabajo no previsto, registrado según §Reglas.3: el usuario pidió que el sitio parezca una web para jugar, no una landing informativa.
+
+- Tema «lobby de juego»: fondo de fieltro (mesa pixelada oscurecida), tipografía Press Start 2P, botones chunky (`.btn-game`) y acento oro sobre la paleta del doc 02.
+- Home: escudo `assets/logo/enbarajados-logo-primary.png` — su padding transparente (24% arriba/abajo, medido píxel por píxel) se recorta con contenedor `aspect-[2048/1067]` + margen negativo, para que el subtítulo quede pegado al logo; abanico de cartas españolas y tarjetas de juego.
+- Header: sin logo; «ENBARAJADOS» (link al home, visible ≥640px) a la izquierda, navegación centrada y cuenta a la derecha. En móvil chico no cabe el link al home.
+- Correcciones de contraste: textos dentro de tarjetas blancas fijados a `text-neutral-900` (heredaban el marfil del `body`); slug del home corregido a `truco-uruguayo`.
+- **Smoke e2e del flujo de correo: 7/7** — registro (sin sesión, `emailVerified: false`) → link por consola → verify-email (cookie + `emailVerified: true`) → request-password-reset → reset-password → login con la clave nueva. Server bajado al terminar.
+
+---
+
 ## I4 — Salas + realtime
 
 **Objetivo:** jugadores se conectan, crean/entran salas y ven presencia en tiempo real.
