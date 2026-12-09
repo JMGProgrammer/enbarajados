@@ -49,7 +49,7 @@ export function SignUpPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-verde">Crear cuenta</h1>
+      <h1 className="text-3xl font-bold text-oro">Crear cuenta</h1>
 
       {state.status === "pending" ? (
         <div className="mt-4 max-w-md space-y-3 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
@@ -74,7 +74,7 @@ export function SignUpPage() {
           </p>
         </div>
       ) : (
-        <p className="mt-2 text-neutral-600">Registrate con tu correo.</p>
+        <p className="mt-2 text-marfil/80">Registrate con tu correo.</p>
       )}
 
       {state.status !== "pending" && (

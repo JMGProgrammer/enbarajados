@@ -1,19 +1,49 @@
 @import "tailwindcss";
 
-/* Dirección visual (doc 02): verde, marfil y madera. */
+/* Dirección visual (doc 02): verde, marfil y madera; lobby de juego oscuro. */
 @theme {
   --color-verde: #1e6b3c;
   --color-verde-oscuro: #14512d;
   --color-marfil: #f6f1e4;
   --color-madera: #8a5a2b;
+  /* Acentos del lobby */
+  --color-felt: #0d2a19;
+  --color-panel: #102b1c;
+  --color-oro: #f2c14e;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
 }
 
 body {
-  background-color: var(--color-marfil);
-  color: #26221c;
+  color: var(--color-marfil);
+  /* La mesa pixelada como fondo del sitio, oscurecida para que lea el texto. */
+  background-color: var(--color-felt);
+  background-image:
+    linear-gradient(rgba(10, 30, 18, 0.86), rgba(10, 30, 18, 0.9)),
+    url("/mesa-background.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 /* Mesa en pixel art: mantener los píxeles nítidos al escalar. */
 .pixelated {
   image-rendering: pixelated;
+}
+
+/* Botón chunky estilo consola: borde duro, sombra sólida, se hunde al tocar. */
+.btn-game {
+  display: inline-block;
+  border: 3px solid #07130c;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  transition:
+    transform 60ms ease,
+    box-shadow 60ms ease;
+}
+.btn-game:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+}
+.btn-game:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.55);
 }

@@ -111,7 +111,7 @@ export function ProfilePage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-verde">Perfil</h1>
+      <h1 className="text-3xl font-bold text-oro">Perfil</h1>
 
       <section className="mt-6 max-w-md space-y-4 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
         <div>

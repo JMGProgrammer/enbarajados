@@ -35,17 +35,17 @@ export function RecoverPasswordPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-verde">Recuperar contraseña</h1>
+      <h1 className="text-3xl font-bold text-oro">Recuperar contraseña</h1>
 
       {sent ? (
         <div className="mt-4 space-y-3">
-          <p role="status" className="text-neutral-900">
+          <p role="status" className="text-marfil">
             Si existe una cuenta con <strong>{email}</strong>, te enviamos un
             link para elegir una contraseña nueva (válido por 1 hora).
           </p>
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/80">
             Revisá también la carpeta de spam.{" "}
-            <Link to="/ingresar" className="text-verde hover:underline">
+            <Link to="/ingresar" className="text-oro hover:underline">
               Volver a ingresar
             </Link>
           </p>

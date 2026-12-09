@@ -47,8 +47,8 @@ export function CatalogPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-verde">Catálogo</h1>
-      <p className="mt-2 text-neutral-600">
+      <h1 className="text-3xl font-bold text-oro">Catálogo</h1>
+      <p className="mt-2 text-marfil/80">
         Juegos disponibles en la plataforma.
       </p>
 

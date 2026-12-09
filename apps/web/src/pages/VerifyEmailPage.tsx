@@ -53,17 +53,17 @@ export function VerifyEmailPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-verde">Verificar correo</h1>
+      <h1 className="text-3xl font-bold text-oro">Verificar correo</h1>
 
       {state.status === "loading" && (
-        <p role="status" className="mt-4 text-neutral-600">
+        <p role="status" className="mt-4 text-marfil/80">
           Verificando…
         </p>
       )}
 
       {state.status === "ok" && (
         <div className="mt-4 space-y-3">
-          <p role="status" className="text-neutral-900">
+          <p role="status" className="text-marfil">
             ¡Correo verificado! Tu cuenta ya está activa.
           </p>
           <Link
@@ -77,16 +77,16 @@ export function VerifyEmailPage() {
 
       {state.status === "error" && (
         <div className="mt-4 space-y-3">
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-red-400">
             {state.message}
           </p>
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/80">
             Pedí un correo nuevo desde{" "}
-            <Link to="/ingresar" className="text-verde hover:underline">
+            <Link to="/ingresar" className="text-oro hover:underline">
               Ingresar
             </Link>{" "}
             o creá la cuenta de nuevo en{" "}
-            <Link to="/registro" className="text-verde hover:underline">
+            <Link to="/registro" className="text-oro hover:underline">
               Crear cuenta
             </Link>
             .

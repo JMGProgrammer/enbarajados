@@ -47,11 +47,11 @@ export function ResetPasswordPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-verde">Elegir contraseña nueva</h1>
+      <h1 className="text-3xl font-bold text-oro">Elegir contraseña nueva</h1>
 
       {state.status === "ok" && (
         <div className="mt-4 space-y-3">
-          <p role="status" className="text-neutral-900">
+          <p role="status" className="text-marfil">
             Contraseña actualizada. Ya podés ingresar.
           </p>
           <Link
@@ -65,12 +65,12 @@ export function ResetPasswordPage() {
 
       {state.status === "error" && (
         <div className="mt-4 space-y-3">
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-red-400">
             {state.message}
           </p>
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/80">
             Pedí un link nuevo en{" "}
-            <Link to="/recuperar" className="text-verde hover:underline">
+            <Link to="/recuperar" className="text-oro hover:underline">
               Recuperar contraseña
             </Link>
             .

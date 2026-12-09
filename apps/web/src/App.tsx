@@ -17,43 +17,43 @@ export function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen">
-        <header className="border-b-4 border-madera bg-verde shadow-md">
-          <nav className="mx-auto flex max-w-4xl items-center gap-6 px-4 py-3">
-            <Link
-              to="/"
-              className="text-lg font-bold tracking-wide text-marfil"
-            >
-              ENBARAJADOS
-            </Link>
-            <Link
-              to="/catalogo"
-              className="text-sm font-medium text-marfil/90 hover:text-marfil"
-            >
-              Catálogo
-            </Link>
-            {session !== null && session !== undefined ? (
+        <header className="border-b-4 border-[#07130c] bg-[#0a1f13]/95 shadow-[0_4px_0_rgba(0,0,0,0.4)]">
+          {/* Sin logo: links de navegación centrados y cuenta a la derecha. */}
+          <nav className="mx-auto grid max-w-4xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 sm:gap-4">
+            <div aria-hidden="true" />
+            <div className="flex items-center justify-center gap-4 sm:gap-8">
               <Link
-                to="/perfil"
-                className="text-sm font-medium text-marfil/90 hover:text-marfil"
+                to="/catalogo"
+                className="whitespace-nowrap text-sm font-semibold text-marfil/85 hover:text-oro"
               >
-                Perfil
+                Catálogo
               </Link>
-            ) : (
-              <>
+              {session !== null && session !== undefined ? (
+                <Link
+                  to="/perfil"
+                  className="whitespace-nowrap text-sm font-semibold text-marfil/85 hover:text-oro"
+                >
+                  Perfil
+                </Link>
+              ) : (
                 <Link
                   to="/ingresar"
-                  className="text-sm font-medium text-marfil/90 hover:text-marfil"
+                  className="whitespace-nowrap text-sm font-semibold text-marfil/85 hover:text-oro"
                 >
                   Ingresar
                 </Link>
+              )}
+            </div>
+            <div className="flex justify-end">
+              {session === null || session === undefined ? (
                 <Link
                   to="/registro"
-                  className="ml-auto whitespace-nowrap rounded-md bg-marfil px-3 py-1.5 text-sm font-semibold text-verde hover:bg-white"
+                  className="btn-game whitespace-nowrap rounded bg-verde px-2.5 py-1.5 text-[13px] font-bold text-marfil hover:bg-verde-oscuro sm:px-3 sm:text-sm"
                 >
                   Crear cuenta
                 </Link>
-              </>
-            )}
+              ) : null}
+            </div>
           </nav>
         </header>
 
