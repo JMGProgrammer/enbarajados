@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { authClient } from "../lib/auth-client";
 
-const inputClass =
-  "mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900";
+const inputClass = "mt-1 w-full rounded-lg px-3 py-2 input-game";
 
 /**
  * Solicitud de recuperación de contraseña: pide el correo y better-auth envía
@@ -35,15 +34,17 @@ export function RecoverPasswordPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-oro">Recuperar contraseña</h1>
+      <h1 className="font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        Recuperar contraseña
+      </h1>
 
       {sent ? (
-        <div className="mt-4 space-y-3">
+        <div className="panel-game mt-6 max-w-md space-y-3 rounded-lg p-6">
           <p role="status" className="text-marfil">
             Si existe una cuenta con <strong>{email}</strong>, te enviamos un
             link para elegir una contraseña nueva (válido por 1 hora).
           </p>
-          <p className="text-sm text-marfil/80">
+          <p className="text-sm text-marfil/70">
             Revisá también la carpeta de spam.{" "}
             <Link to="/ingresar" className="text-oro hover:underline">
               Volver a ingresar
@@ -53,14 +54,14 @@ export function RecoverPasswordPage() {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="mt-6 max-w-md space-y-4 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
+          className="panel-game mt-6 max-w-md space-y-4 rounded-lg p-6"
         >
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/70">
             Poné tu correo y te mandamos un link para crear una contraseña
             nueva.
           </p>
 
-          <label className="block text-sm font-medium text-neutral-700">
+          <label className="block text-sm font-medium text-marfil/80">
             Correo
             <input
               type="email"
@@ -73,7 +74,7 @@ export function RecoverPasswordPage() {
           </label>
 
           {error !== null && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm text-red-400">
               {error}
             </p>
           )}
@@ -81,13 +82,13 @@ export function RecoverPasswordPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-verde px-4 py-2 font-semibold text-white disabled:opacity-50"
+            className="btn-game w-full rounded bg-verde px-4 py-2.5 font-pixel text-[11px] text-marfil hover:bg-verde-oscuro disabled:opacity-50"
           >
             {submitting ? "Enviando…" : "Enviar link"}
           </button>
 
-          <p className="text-sm text-neutral-600">
-            <Link to="/ingresar" className="text-verde hover:underline">
+          <p className="text-sm text-marfil/70">
+            <Link to="/ingresar" className="text-oro hover:underline">
               Volver a ingresar
             </Link>
           </p>

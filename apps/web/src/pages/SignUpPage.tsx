@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { authClient } from "../lib/auth-client";
 
-const inputClass =
-  "mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900";
+const inputClass = "mt-1 w-full rounded-lg px-3 py-2 input-game";
 
 type SignUpState =
   | { status: "form" }
@@ -49,40 +48,42 @@ export function SignUpPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-oro">Crear cuenta</h1>
+      <h1 className="font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        Crear cuenta
+      </h1>
 
       {state.status === "pending" ? (
-        <div className="mt-4 max-w-md space-y-3 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
-          <p role="status" className="text-neutral-900">
+        <div className="panel-game mt-6 max-w-md space-y-3 rounded-lg p-6">
+          <p role="status" className="text-marfil">
             ¡Casi! Te enviamos un correo a <strong>{state.email}</strong> para
             verificar tu cuenta.
           </p>
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/70">
             Entrá al link del correo y entrás directo a tu perfil, donde elegís
             tu departamento. Revisá también la carpeta de spam.
           </p>
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/70">
             ¿No te llegó?{" "}
-            <Link to="/recuperar" className="text-verde hover:underline">
+            <Link to="/recuperar" className="text-oro hover:underline">
               Pedí un correo nuevo
             </Link>{" "}
             o{" "}
-            <Link to="/ingresar" className="text-verde hover:underline">
+            <Link to="/ingresar" className="text-oro hover:underline">
               volvé a ingresar
             </Link>{" "}
             (al entrar sin verificar te reenviamos el correo).
           </p>
         </div>
       ) : (
-        <p className="mt-2 text-marfil/80">Registrate con tu correo.</p>
+        <p className="mt-3 text-marfil/80">Registrate con tu correo.</p>
       )}
 
       {state.status !== "pending" && (
         <form
           onSubmit={handleSubmit}
-          className="mt-6 max-w-md space-y-4 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
+          className="panel-game mt-6 max-w-md space-y-4 rounded-lg p-6"
         >
-          <label className="block text-sm font-medium text-neutral-700">
+          <label className="block text-sm font-medium text-marfil/80">
             Nombre
             <input
               type="text"
@@ -93,7 +94,7 @@ export function SignUpPage() {
             />
           </label>
 
-          <label className="block text-sm font-medium text-neutral-700">
+          <label className="block text-sm font-medium text-marfil/80">
             Correo
             <input
               type="email"
@@ -105,7 +106,7 @@ export function SignUpPage() {
             />
           </label>
 
-          <label className="block text-sm font-medium text-neutral-700">
+          <label className="block text-sm font-medium text-marfil/80">
             Contraseña (mínimo 8 caracteres)
             <input
               type="password"
@@ -119,7 +120,7 @@ export function SignUpPage() {
           </label>
 
           {state.status === "error" && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm text-red-400">
               {state.message}
             </p>
           )}
@@ -127,14 +128,14 @@ export function SignUpPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-verde px-4 py-2 font-semibold text-white disabled:opacity-50"
+            className="btn-game w-full rounded bg-verde px-4 py-2.5 font-pixel text-[11px] text-marfil hover:bg-verde-oscuro disabled:opacity-50"
           >
             {submitting ? "Creando cuenta…" : "Crear cuenta"}
           </button>
 
-          <p className="text-sm text-neutral-600">
+          <p className="text-sm text-marfil/70">
             ¿Ya tenés cuenta?{" "}
-            <Link to="/ingresar" className="text-verde hover:underline">
+            <Link to="/ingresar" className="text-oro hover:underline">
               Ingresá
             </Link>
           </p>

@@ -24,21 +24,21 @@ export function App() {
             <div className="flex items-center justify-center gap-4 sm:gap-8">
               <Link
                 to="/catalogo"
-                className="whitespace-nowrap text-sm font-semibold text-marfil/85 hover:text-oro"
+                className="whitespace-nowrap font-pixel text-[10px] text-marfil/85 hover:text-oro sm:text-[11px]"
               >
                 Catálogo
               </Link>
               {session !== null && session !== undefined ? (
                 <Link
                   to="/perfil"
-                  className="whitespace-nowrap text-sm font-semibold text-marfil/85 hover:text-oro"
+                  className="whitespace-nowrap font-pixel text-[10px] text-marfil/85 hover:text-oro sm:text-[11px]"
                 >
                   Perfil
                 </Link>
               ) : (
                 <Link
                   to="/ingresar"
-                  className="whitespace-nowrap text-sm font-semibold text-marfil/85 hover:text-oro"
+                  className="whitespace-nowrap font-pixel text-[10px] text-marfil/85 hover:text-oro sm:text-[11px]"
                 >
                   Ingresar
                 </Link>
@@ -48,7 +48,7 @@ export function App() {
               {session === null || session === undefined ? (
                 <Link
                   to="/registro"
-                  className="btn-game whitespace-nowrap rounded bg-verde px-2.5 py-1.5 text-[13px] font-bold text-marfil hover:bg-verde-oscuro sm:px-3 sm:text-sm"
+                  className="btn-game whitespace-nowrap rounded bg-verde px-2.5 py-1.5 font-pixel text-[10px] text-marfil hover:bg-verde-oscuro sm:px-3 sm:text-[11px]"
                 >
                   Crear cuenta
                 </Link>

@@ -108,7 +108,7 @@ function GameTable(props: {
   return (
     <Link
       to={props.to}
-      className="group relative overflow-hidden rounded-lg border-4 border-[#07130c] bg-panel/95 p-6 shadow-[6px_6px_0_rgba(0,0,0,0.5)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_rgba(0,0,0,0.55)]"
+      className="panel-game group relative overflow-hidden rounded-lg p-6 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_rgba(0,0,0,0.55)]"
     >
       {/* Cartas del juego, saliendo de la esquina */}
       <div

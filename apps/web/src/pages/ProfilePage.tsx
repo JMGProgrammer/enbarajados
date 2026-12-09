@@ -60,7 +60,9 @@ export function ProfilePage() {
   if (sessionPending) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="status">Cargando sesión…</p>
+        <p role="status" className="font-pixel text-xs text-marfil/80">
+          Cargando sesión…
+        </p>
       </main>
     );
   }
@@ -94,7 +96,9 @@ export function ProfilePage() {
   if (state.status === "loading") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="status">Cargando perfil…</p>
+        <p role="status" className="font-pixel text-xs text-marfil/80">
+          Cargando perfil…
+        </p>
       </main>
     );
   }
@@ -102,53 +106,61 @@ export function ProfilePage() {
   if (state.status === "error") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="alert">No se pudo cargar el perfil: {state.message}</p>
+        <p role="alert" className="text-red-400">
+          No se pudo cargar el perfil: {state.message}
+        </p>
       </main>
     );
   }
 
   const profile = state.status === "ready" ? state.profile : null;
+  const noticeOk = notice !== null && notice.includes("guardado");
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-oro">Perfil</h1>
+      <h1 className="font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        Perfil
+      </h1>
 
-      <section className="mt-6 max-w-md space-y-4 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
+      <section className="panel-game mt-6 max-w-md space-y-4 rounded-lg p-6">
         <div>
-          <p className="text-sm font-medium text-neutral-500">Nombre</p>
-          <p className="text-neutral-900">{session.user.name || "—"}</p>
+          <p className="text-sm font-medium text-marfil/60">Nombre</p>
+          <p className="text-marfil">{session.user.name || "—"}</p>
         </div>
         <div>
-          <p className="text-sm font-medium text-neutral-500">Correo</p>
-          <p className="text-neutral-900">{session.user.email}</p>
+          <p className="text-sm font-medium text-marfil/60">Correo</p>
+          <p className="text-marfil">{session.user.email}</p>
         </div>
         <div>
-          <p className="text-sm font-medium text-neutral-500">Departamento</p>
-          <p className="text-neutral-900">
+          <p className="text-sm font-medium text-marfil/60">Departamento</p>
+          <p className="text-marfil">
             {profile !== null
               ? departmentName(profile.department_slug) ?? profile.department_slug
               : "Todavía no elegiste departamento"}
           </p>
           {profile !== null && profile.department_changed_at !== null && (
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-sm text-marfil/55">
               Último cambio:{" "}
               {new Date(profile.department_changed_at).toLocaleDateString("es-UY")}
             </p>
           )}
         </div>
 
-        <form onSubmit={handleSave} className="space-y-3 border-t border-neutral-200 pt-4">
+        <form onSubmit={handleSave} className="space-y-3 border-t border-marfil/15 pt-4">
           <DepartmentSelect
             value={nextDepartment}
             onChange={setNextDepartment}
             disabled={saving}
           />
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-marfil/55">
             Podés cambiar de departamento una vez cada 30 días.
           </p>
 
           {notice !== null && (
-            <p role={notice.includes("guardado") ? "status" : "alert"} className="text-sm text-neutral-700">
+            <p
+              role={noticeOk ? "status" : "alert"}
+              className={`text-sm ${noticeOk ? "text-oro" : "text-red-400"}`}
+            >
               {notice}
             </p>
           )}
@@ -156,7 +168,7 @@ export function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-lg bg-verde px-4 py-2 font-semibold text-white disabled:opacity-50"
+            className="btn-game w-full rounded bg-verde px-4 py-2.5 font-pixel text-[11px] text-marfil hover:bg-verde-oscuro disabled:opacity-50"
           >
             {saving ? "Guardando…" : "Guardar departamento"}
           </button>
@@ -165,7 +177,7 @@ export function ProfilePage() {
         <button
           type="button"
           onClick={() => void handleSignOut()}
-          className="w-full rounded-lg border border-neutral-300 px-4 py-2 font-medium text-neutral-700 hover:bg-neutral-50"
+          className="w-full rounded-lg border-2 border-marfil/30 px-4 py-2 font-medium text-marfil/80 hover:bg-marfil/10"
         >
           Cerrar sesión
         </button>

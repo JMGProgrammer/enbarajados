@@ -12,14 +12,14 @@ interface DepartmentSelectProps {
  */
 export function DepartmentSelect({ value, onChange, disabled }: DepartmentSelectProps) {
   return (
-    <label className="block text-sm font-medium text-neutral-700">
+    <label className="block text-sm font-medium text-marfil/80">
       Departamento
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
         disabled={disabled}
         required
-        className="mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900"
+        className="mt-1 w-full rounded-lg px-3 py-2 input-game"
       >
         <option value="" disabled>
           Elegí tu departamento

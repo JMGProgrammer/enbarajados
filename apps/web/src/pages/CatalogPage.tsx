@@ -32,7 +32,9 @@ export function CatalogPage() {
   if (state.status === "loading") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="status">Cargando catálogo…</p>
+        <p role="status" className="font-pixel text-xs text-marfil/80">
+          Cargando catálogo…
+        </p>
       </main>
     );
   }
@@ -40,15 +42,19 @@ export function CatalogPage() {
   if (state.status === "error") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="alert">No se pudo cargar el catálogo: {state.message}</p>
+        <p role="alert" className="text-red-400">
+          No se pudo cargar el catálogo: {state.message}
+        </p>
       </main>
     );
   }
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-oro">Catálogo</h1>
-      <p className="mt-2 text-marfil/80">
+      <h1 className="font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        Catálogo
+      </h1>
+      <p className="mt-3 text-marfil/80">
         Juegos disponibles en la plataforma.
       </p>
 
@@ -56,26 +62,23 @@ export function CatalogPage() {
         {state.catalog.games.map((game) => (
           <li
             key={game.slug}
-            className="rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
+            className="panel-game rounded-lg p-6 transition hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
-            <h2 className="text-xl font-semibold">
+            <h2 className="font-pixel text-base leading-relaxed sm:text-lg">
               <Link
                 to={`/catalogo/${game.slug}`}
-                className="text-verde hover:underline"
+                className="text-oro hover:text-marfil"
               >
                 {game.name}
               </Link>
             </h2>
-            <p className="mt-2 text-neutral-700">{game.description}</p>
-            <p className="mt-3 text-sm text-neutral-500">
+            <p className="mt-3 text-marfil/85">{game.description}</p>
+            <p className="mt-3 text-sm text-marfil/55">
               {game.supported_player_min}–{game.supported_player_max} jugadores
             </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-2">
               {game.variants.map((variant) => (
-                <li
-                  key={variant.slug}
-                  className="rounded-full bg-marfil px-3 py-1 text-sm text-madera"
-                >
+                <li key={variant.slug} className="badge-game">
                   {variant.name} · reglas v{variant.rules_version}
                 </li>
               ))}

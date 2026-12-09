@@ -37,7 +37,9 @@ export function GameDetailPage() {
   if (state.status === "loading") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="status">Cargando juego…</p>
+        <p role="status" className="font-pixel text-xs text-marfil/80">
+          Cargando juego…
+        </p>
       </main>
     );
   }
@@ -45,7 +47,9 @@ export function GameDetailPage() {
   if (state.status === "error") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
-        <p role="alert">No se pudo cargar el juego: {state.message}</p>
+        <p role="alert" className="text-red-400">
+          No se pudo cargar el juego: {state.message}
+        </p>
         <Link to="/catalogo" className="mt-4 inline-block text-oro underline">
           Volver al catálogo
         </Link>
@@ -61,44 +65,48 @@ export function GameDetailPage() {
         ← Catálogo
       </Link>
 
-      <h1 className="mt-4 text-3xl font-bold text-oro">{game.name}</h1>
+      <h1 className="mt-4 font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        {game.name}
+      </h1>
       <p className="mt-3 leading-relaxed text-marfil/85">
         {game.description}
       </p>
 
       <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-neutral-200 bg-white p-4">
-          <dt className="text-sm text-neutral-500">Jugadores</dt>
-          <dd className="mt-1 font-semibold text-neutral-900">
+        <div className="panel-game rounded-lg p-4">
+          <dt className="text-sm text-marfil/60">Jugadores</dt>
+          <dd className="mt-1 font-semibold text-marfil">
             {game.supported_player_min} a {game.supported_player_max}
           </dd>
         </div>
-        <div className="rounded-lg border border-neutral-200 bg-white p-4">
-          <dt className="text-sm text-neutral-500">Baraja</dt>
-          <dd className="mt-1 font-semibold text-neutral-900">
+        <div className="panel-game rounded-lg p-4">
+          <dt className="text-sm text-marfil/60">Baraja</dt>
+          <dd className="mt-1 font-semibold text-marfil">
             Española de 40 cartas
           </dd>
         </div>
       </dl>
 
-      <h2 className="mt-8 text-xl font-semibold text-marfil">Variantes</h2>
-      <ul className="mt-3 space-y-2">
+      <h2 className="mt-8 font-pixel text-xs leading-relaxed text-oro sm:text-sm">
+        Variantes
+      </h2>
+      <ul className="mt-4 space-y-3">
         {game.variants.map((variant) => (
           <li
             key={variant.slug}
-            className="rounded-md border border-neutral-200 bg-white px-4 py-3"
+            className="panel-game flex flex-wrap items-baseline gap-x-2 rounded-md px-4 py-3"
           >
-            <span className="font-medium text-neutral-900">
+            <span className="font-medium text-marfil">
               {variant.name}
             </span>
-            <span className="ml-2 text-sm text-neutral-500">
+            <span className="text-sm text-oro/70">
               reglas v{variant.rules_version}
             </span>
           </li>
         ))}
       </ul>
 
-      <h2 className="mt-8 text-xl font-semibold text-marfil">
+      <h2 className="mt-8 font-pixel text-xs leading-relaxed text-oro sm:text-sm">
         Reglamento vigente
       </h2>
       {game.ruleset === null ? (
@@ -106,10 +114,10 @@ export function GameDetailPage() {
           Este juego todavía no tiene reglamento publicado.
         </p>
       ) : (
-        <div className="mt-3 rounded-md border border-neutral-200 bg-white px-4 py-3">
-          <p className="font-medium text-neutral-900">
+        <div className="panel-game mt-4 rounded-md px-4 py-3">
+          <p className="font-medium text-marfil">
             {game.ruleset.name}{" "}
-            <span className="text-sm text-neutral-500">
+            <span className="text-sm text-oro/70">
               (v{game.ruleset.version} · {game.ruleset.status})
             </span>
           </p>
@@ -117,7 +125,7 @@ export function GameDetailPage() {
             href={`${REPO_BLOB_BASE}${game.ruleset.rules_document_path}`}
             target="_blank"
             rel="noreferrer"
-            className="mt-1 block break-all text-sm text-verde underline"
+            className="mt-1 block break-all text-sm text-oro underline"
           >
             {game.ruleset.rules_document_path}
           </a>

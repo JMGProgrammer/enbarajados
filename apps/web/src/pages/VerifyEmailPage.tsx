@@ -53,7 +53,9 @@ export function VerifyEmailPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-oro">Verificar correo</h1>
+      <h1 className="font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        Verificar correo
+      </h1>
 
       {state.status === "loading" && (
         <p role="status" className="mt-4 text-marfil/80">
@@ -62,13 +64,13 @@ export function VerifyEmailPage() {
       )}
 
       {state.status === "ok" && (
-        <div className="mt-4 space-y-3">
+        <div className="panel-game mt-6 max-w-md space-y-4 rounded-lg p-6">
           <p role="status" className="text-marfil">
             ¡Correo verificado! Tu cuenta ya está activa.
           </p>
           <Link
             to="/perfil"
-            className="inline-block rounded-lg bg-verde px-4 py-2 font-semibold text-white"
+            className="btn-game inline-block rounded bg-verde px-4 py-2.5 font-pixel text-[11px] text-marfil hover:bg-verde-oscuro"
           >
             Ir a mi perfil
           </Link>
@@ -76,7 +78,7 @@ export function VerifyEmailPage() {
       )}
 
       {state.status === "error" && (
-        <div className="mt-4 space-y-3">
+        <div className="mt-6 max-w-md space-y-3">
           <p role="alert" className="text-red-400">
             {state.message}
           </p>

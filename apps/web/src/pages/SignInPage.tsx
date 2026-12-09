@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { authClient } from "../lib/auth-client";
 
-const inputClass =
-  "mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900";
+const inputClass = "mt-1 w-full rounded-lg px-3 py-2 input-game";
 
 /** Ingreso (I2): email y contraseña. Google OAuth queda pendiente de credenciales. */
 export function SignInPage() {
@@ -41,16 +40,18 @@ export function SignInPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold text-oro">Ingresar</h1>
-      <p className="mt-2 text-marfil/80">
+      <h1 className="font-pixel text-sm leading-relaxed text-oro sm:text-lg">
+        Ingresar
+      </h1>
+      <p className="mt-3 text-marfil/80">
         Entrá con tu correo y contraseña.
       </p>
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 max-w-md space-y-4 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm"
+        className="panel-game mt-6 max-w-md space-y-4 rounded-lg p-6"
       >
-        <label className="block text-sm font-medium text-neutral-700">
+        <label className="block text-sm font-medium text-marfil/80">
           Correo
           <input
             type="email"
@@ -62,7 +63,7 @@ export function SignInPage() {
           />
         </label>
 
-        <label className="block text-sm font-medium text-neutral-700">
+        <label className="block text-sm font-medium text-marfil/80">
           Contraseña
           <input
             type="password"
@@ -75,7 +76,7 @@ export function SignInPage() {
         </label>
 
         {error !== null && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm text-red-400">
             {error}
           </p>
         )}
@@ -83,20 +84,20 @@ export function SignInPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-verde px-4 py-2 font-semibold text-white disabled:opacity-50"
+          className="btn-game w-full rounded bg-verde px-4 py-2.5 font-pixel text-[11px] text-marfil hover:bg-verde-oscuro disabled:opacity-50"
         >
           {submitting ? "Ingresando…" : "Ingresar"}
         </button>
 
-        <p className="text-sm text-neutral-600">
-          <Link to="/recuperar" className="text-verde hover:underline">
+        <p className="text-sm text-marfil/70">
+          <Link to="/recuperar" className="text-oro hover:underline">
             ¿Olvidaste tu contraseña?
           </Link>
         </p>
 
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-marfil/70">
           ¿Todavía no tenés cuenta?{" "}
-          <Link to="/registro" className="text-verde hover:underline">
+          <Link to="/registro" className="text-oro hover:underline">
             Creá una
           </Link>
         </p>
